@@ -120,11 +120,13 @@ Drag and drop (widgets)
 message box
 """
 
-home_top_row = 10 # integer
-home_right_end_column = 10 # integer
+home_labels = []
+scheduled_labels = []
+home_top_row = 33 # integer
+home_right_end_column = 7 # integer. Labels should have value of 6 or less (not negative)
 
 # function to return a label to home area
-def assign_home_grid_numbers():
+def return_to_home_(course_instance, course_labels):
 	"""
 	Change a Course instance's grid numbers to return it to the home area in GUI.
 	Try put grid numbers so at top left of home area.
@@ -132,8 +134,12 @@ def assign_home_grid_numbers():
 	and if column number equals 6, then add 1 to row number and set column number to 0.
 
 	Parameters:
-
+	course_labels: a list of (already) made instances of Course labels (widgets). All these labels should be in home area.
+		TODO: when label set down, update grid_row and grid_column, and move label from course_labels to a different list for labels placed in scheduling area.
 	"""
+	course_instance.grid_column = 0
+	course_instance.grid_row = home_top_row
+	# TODO: shift each label in course_labels to right by 1 (and to next row if needed). The labels in that list should be in home area.
 
 # function that after Course label drag and dropped, checks if pre-requistite is finished or already planned in a past semester.
 def check_pre_requisites(course_instance: Course):
@@ -184,6 +190,14 @@ grid_row: int=0
 grid_column: int=0
 """
 
+# TODO: when make a Label widget, add to home_labels list, assign grid values to label and course attributes.
+def make_course_label():
+	"""
+	Make a course label, 
+	add to home_labels list, 
+	assign grid values to label and course attributes.
+	"""
+
 # function to check if a course dropped into one of its correct season for semester (and even or odd year, if applicable). How do that??
 
 # function to update has_passed attribute (to True) of a course.
@@ -211,6 +225,9 @@ def drag_motion(event):
     x = widget_variable.winfo_x() - widget_variable.startX + event.x
     y = widget_variable.winfo_y() - widget_variable.startY + event.y
     widget_variable.place(x=x, y=y)
+	# Update multiple attributes at once
+    widget_variable.config(grid_column = x, 
+                           grid_row = y)
 
 def saveFile():
 	file_variable = filedialog.asksaveasfile(initialdir="C:\\____\\____\\____", defaultextension='.fileExtention', filetypes=[("Text file", ".txt"), ("HTML file", ".html"), ("All files", ".*")])
