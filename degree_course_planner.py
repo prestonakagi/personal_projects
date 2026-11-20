@@ -119,7 +119,20 @@ User input
 Drag and drop (widgets)
 message box
 """
+class CustomLabel(Label):
 
+  def __init__(self, parent, text, **kwargs):
+    # Initialize the parent tk.Label with default styling
+    super().__init__(
+        parent, text=text, font=("Arial", 12), bg="lightblue", **kwargs
+    )
+
+
+# Example: Updating a specific instance later via its index
+#labels[1].config(text="Work Email", bg="lightgreen")
+
+
+label_course_dict = {}
 home_labels = []
 scheduled_labels = []
 home_top_row = 33 # integer
@@ -191,12 +204,19 @@ grid_column: int=0
 """
 
 # TODO: when make a Label widget, add to home_labels list, assign grid values to label and course attributes.
-def make_course_label():
+def make_course_label(course_instance: Course, window, text_for_label: str):
 	"""
 	Make a course label, 
-	add to home_labels list, 
+	add to home_labels list and to label_course_dict, 
 	assign grid values to label and course attributes.
+	
+	Parameters:
+	course_instance: Course class instance to connect to label
+	window = Tk()
+	text_for_label: string of course_instance's name abbreviation and number. Example: "" TODO
 	"""
+	# Label(window, text="string", font=("font_name", size:int, "bold, etc"), fg="color name or hexadecimal", bg="color", bd=int, pad or padx or pady= int)
+
 
 # function to check if a course dropped into one of its correct season for semester (and even or odd year, if applicable). How do that??
 
@@ -228,12 +248,15 @@ def drag_motion(event):
 	# Update multiple attributes at once
     widget_variable.config(grid_column = x, 
                            grid_row = y)
+	# use widget_variable.text for key in a labels_dict text_of_Course_abbr_and_number:respective_Course_instance
+		# dict_value_of_Course_instance update its grid_column and grid_row attributes.
 
 def saveFile():
 	file_variable = filedialog.asksaveasfile(initialdir="C:\\____\\____\\____", defaultextension='.fileExtention', filetypes=[("Text file", ".txt"), ("HTML file", ".html"), ("All files", ".*")])
 	file_content = variable_content_to_save.get(1.0, END) # in video example, a Text widget was saved, but had str(Text widget.get(1.0, END))
 	file_variable.write(file_content)
 	file.close()
+
 
 # Basic GUI
 """
@@ -248,6 +271,21 @@ window.title("")
 window = Tk()
 window.geometry("1000x500")
 window.title("Degree Planner")
+
+# Configure grid column so labels expand with the window
+window.grid_columnconfigure(0, weight=1)
+
+texts = ["Name", "Email", "Phone", "Address"]
+
+# Create and store all instances at once
+labels = [CustomLabel(window, text=t) for t in texts]
+
+# Place them in the window
+for row_idx, lbl in enumerate(labels):
+  window.grid_rowconfigure(row_idx, weight=1)
+  lbl.grid(row=row_idx, column=0, sticky="nsew", padx=5, pady=5)
+
+
 """
 '''
 # Notebook widget for adding tabs to a window
@@ -291,7 +329,7 @@ Label(window, text="string", font=("font_name", size:int, "bold, etc"), fg="colo
 # window.rowconfigure(0, weight=1)
 # window.rowconfigure(1, weight=1)
 
-"""
+
 t_label2 = Label(window, text="Test Label 2", font=("Arial", 20, "bold"), bg="yellow", bd=5)
 # t_label2.pack()
 t_label2.grid(row=1, column=3)
@@ -299,7 +337,7 @@ t_label2.grid(row=1, column=3)
 t_label = Label(window, text="Test Label", font=("Arial", 20, "bold"), bg="green", bd=5)
 t_label.grid(row=1, column=1, padx=(10, 20))
 # t_label.grid(row=1, column=1, padx=(10, 20), sticky="nsew") # padx=(int px left space, int px right space)
-"""
+
 """
 # Entry is user input textbox for single line.
 Entry(window)
@@ -337,7 +375,7 @@ label2.bind("<Button-1>", drag_start)
 label2.bind("<B1-Motion>", drag_motion)
 
 
-# window.mainloop()
+window.mainloop()
 
 # if __name__ == "__main__":
 # 	pass
