@@ -7,6 +7,8 @@ from tkinter import *
 from tkinter import filedialog, messagebox # for saving a file and opening a file
 import re
 from dataclasses import dataclass
+from itertools import zip_longest
+from datetime import date
 
 from substring_extraction import extract_multiple_bracketed_subtext
 
@@ -135,6 +137,18 @@ class CustomLabel(Label):
 label_course_dict = {}
 home_labels = []
 scheduled_labels = []
+seasons = ["Fall", "Spring", "Summer"]
+days = ["Mon", "Tue", "Wed", "Thu", "Fri", ""]
+semesters_dict = {}
+for season in seasons:
+	semesters_dict[season] = days
+current_year = date.today().year
+years = list(range(current_year, current_year + 6))
+semesters_years = []
+for year in years:
+	for semester in semesters_dict.keys():
+		semesters_years.append(str(semester) + " " + str(year))
+
 home_top_row = 33 # integer
 home_right_end_column = 7 # integer. Labels should have value of 6 or less (not negative)
 
@@ -152,7 +166,7 @@ def return_to_home_(course_instance, course_labels):
 	"""
 	course_instance.grid_column = 0
 	course_instance.grid_row = home_top_row
-	# TODO: shift each label in course_labels to right by 1 (and to next row if needed). The labels in that list should be in home area.
+	# TODO: shift each label in course_labels to next row by 1. The labels in that list should be in home area.
 
 # function that after Course label drag and dropped, checks if pre-requistite is finished or already planned in a past semester.
 def check_pre_requisites(course_instance: Course):
@@ -278,13 +292,61 @@ window.grid_columnconfigure(0, weight=1)
 texts = ["Name", "Email", "Phone", "Address"]
 
 # Create and store all instances at once
-labels = [CustomLabel(window, text=t) for t in texts]
+# labels = [CustomLabel(window, text=t) for t in texts]
 
 # Place them in the window
-for row_idx, lbl in enumerate(labels):
-  window.grid_rowconfigure(row_idx, weight=1)
-  lbl.grid(row=row_idx, column=0, sticky="nsew", padx=5, pady=5)
+# for row_idx, lbl in enumerate(labels):
+#   window.grid_rowconfigure(row_idx, weight=1)
+#   lbl.grid(row=row_idx, column=0, sticky="nsew", padx=5, pady=5)
 
+# The .partition() method splits the string into a 3-part tuple at 
+# the first occurrence of the separator: (before, separator, after)
+course_labels = [CustomLabel(window, text=t.partition(" - ")[0]) for t in course_abbr_and_names]
+
+# Place course labels in the window
+for row_idx, lbl in enumerate(course_labels):
+  window.grid_rowconfigure(row_idx, weight=1, minsize=90)
+  lbl.grid(row=(row_idx + 1), column=0, sticky="nsew", padx=5, pady=5)
+
+# create semester-year and days labels
+semester_year_labels = [CustomLabel(window, text=semester_year) for semester_year in semesters_years]
+days_labels = []
+# days_labels = [(CustomLabel(window, text=day) for day in days) * len(semesters_years)]
+for _ in range(len(semesters_years)):
+	for day in days_labels:
+		days_labels.append(CustomLabel(window, text=day))
+'''
+# Place semester-year labels horizontally starting from column 1
+# Have one column between semesters. Start label column 3, add 6 for each year
+for i, lbl in zip(range(3, (3 + (6 * len(years)) + 1), 6), semester_year_labels):
+  window.grid_columnconfigure(i, weight=1)
+  lbl.grid(row=0, column=i, sticky="nsew", padx=5, pady=5)
+
+# Place days labels horizontally starting from column 1
+for c in range(len(semesters_years)):
+	for column_idx, lbl in enumerate(days_labels):
+		window.grid_columnconfigure((column_idx + 1 + (6 * c)), weight=1)
+		lbl.grid(row=1, column=(column_idx + 1 + (6 * c)), sticky="nsew", padx=5, pady=5)
+'''
+# Place semester-year labels horizontally
+# Start at column 3 (center of the 5 day columns: 1, 2, 3, 4, 5), add 6 for each semester
+for i, lbl in zip(range(3, 3 + (6 * len(semesters_years)), 6), semester_year_labels):
+    lbl.grid(row=0, column=i, sticky="nsew", padx=5, pady=5)
+
+# Create and place new day labels for each semester starting from column 1
+days_of_week = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+all_day_labels = []
+
+for c in range(len(semesters_years)):
+    for idx, day_text in enumerate(days_of_week):
+        actual_col = idx + 1 + (6 * c)
+        print(f"Semester {c}: placing '{day_text}' at row=1, col={actual_col}")
+
+        window.grid_columnconfigure(actual_col, weight=1, minsize=45)
+        
+        lbl = Label(window, text=day_text, bg="lightgreen")
+        lbl.grid(row=1, column=actual_col, sticky="nsew", padx=5, pady=5)
+        all_day_labels.append(lbl)
 
 """
 '''
@@ -330,12 +392,12 @@ Label(window, text="string", font=("font_name", size:int, "bold, etc"), fg="colo
 # window.rowconfigure(1, weight=1)
 
 
-t_label2 = Label(window, text="Test Label 2", font=("Arial", 20, "bold"), bg="yellow", bd=5)
+# t_label2 = Label(window, text="Test Label 2", font=("Arial", 20, "bold"), bg="yellow", bd=5)
 # t_label2.pack()
-t_label2.grid(row=1, column=3)
+# t_label2.grid(row=1, column=3)
 # t_label2.grid(row=1, column=3, sticky="nsew")
-t_label = Label(window, text="Test Label", font=("Arial", 20, "bold"), bg="green", bd=5)
-t_label.grid(row=1, column=1, padx=(10, 20))
+# t_label = Label(window, text="Test Label", font=("Arial", 20, "bold"), bg="green", bd=5)
+# t_label.grid(row=1, column=1, padx=(10, 20))
 # t_label.grid(row=1, column=1, padx=(10, 20), sticky="nsew") # padx=(int px left space, int px right space)
 
 """
