@@ -13,7 +13,34 @@ Opposite player numbered token in your spawn square.
 
 import pygame
 
+# Classes need:
+# Board
+    # methods to translate board, rotate board, and (then) align boards. 
+# Token (Parent)
+    # NumberedToken (child)
+        # move_token method, which includes conditional for combat
+    # AluminumToken (child)
+
+# Global variables:
+# players = list of dictionaries, one dict each player 
+    # {"name": "Player 1", 
+    # "color": ___, 
+    # "times_can_move_board": 2, 
+    # "visited_squares_this_turn": list of [x, y]'s}
+        # end of turn, reset "visited_squares_this_turn" outer list to [].
+
+# Store positions as (col, row) grid coordinates. other tokens are ones on boards.
+# active_token = [2, 2]
+# other_tokens = {(4, 2), (2, 5), (5, 5)}  # Use a set for fast collision lookups
+
+# moves_allowed_this_turn = 3
+# moves_remaining = moves_allowed_this_turn
+
+
+
 # --- Configuration ---
+# Global grid at least 12 x 12 squares
+# Local Two boards 3 x 6 with spawn space at (2, 2).
 GRID_ROWS, GRID_COLS = 8, 8
 TILE_SIZE = 64
 WIDTH, HEIGHT = GRID_COLS * TILE_SIZE, GRID_ROWS * TILE_SIZE
@@ -34,6 +61,28 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
+        # listening for events like:
+        # KEYDOWN fires once per physical press (prevents continuous sliding)
+        # elif event.type == pygame.KEYDOWN:
+        # or mouse click on menu button
+        # example ____
+
+        # Each turn do one of following:
+            # Generate one random token from bag.
+            # Move one token.
+            # Can only do twice a game, transform and/or rotate own board (and resolve all boards).
+
+    # Game end when one of current player's numbered tokens is in other player's board's spawning square (capital).
+    
+    # --- Drawing ---
+    screen.fill((30, 30, 30))
+
+    # Draw grid
+    for row in range(GRID_ROWS):
+        for col in range(GRID_COLS):
+            color = (220, 220, 220) if (row + col) % 2 == 0 else (160, 160, 160)
+            rect = pygame.Rect(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE)
+            pygame.draw.rect(screen, color, rect)
 
     # pygame.display.flip()
     # clock.tick(60)
