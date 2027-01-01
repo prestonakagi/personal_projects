@@ -47,9 +47,10 @@ def make_bag_of_tokens(player_number: int, number_each_type: int, ):
 
 bag_of_tokens_1 = make_bag_of_tokens(1, 6)
 bag_of_tokens_2 = make_bag_of_tokens(2, 6)
+bags = [bag_of_tokens_1, bag_of_tokens_2]
 # print(f"{len(bag_of_tokens_1)=}\n{len(bag_of_tokens_2)=}")
 # for token1, token2 in zip(bag_of_tokens_1, bag_of_tokens_2):
-#     print(f"{token1.name} {token1.color}   {token2.name} {token2.color}")
+#     print(f"{token1.name} {token1.color}   {token2.name} {token2.color}") # correct 31DEC26
 
 # Global variables:
 # players = list of dictionaries, one dict each player 
@@ -61,15 +62,19 @@ bag_of_tokens_2 = make_bag_of_tokens(2, 6)
     # "visited_squares_this_turn": list of [x, y]'s}
         # end of turn, reset "visited_squares_this_turn" outer list to [].
 
-players = [
-    {"name": "Player 1", 
-    "color": "green", 
-    "board_1": "hi",
-    "bag_of_tokens": [],
+players = []
+for num, color, board, bag in zip(player_numbers, colors_board, boards, bags):
+    player_dict = {
+    "name": f"Player {num}", 
+    "color": color, 
+    "board": board,
+    "bag_of_tokens": bag,
     "times_can_move_board": 2, 
     "visited_squares_this_turn": []
     }
-]
+    players.append(player_dict)
+
+# print(f"{players=}") # correct 31DEC26
 
 # Store positions as (col, row) grid coordinates. other tokens are ones on boards.
 # active_token = [2, 2]
