@@ -4,9 +4,8 @@ Child classes: NumberedToken, AluminumToken
 """
 
 class Token():
-    def __init__(self, color: str, name: str, position):
+    def __init__(self, color: str, position):
         self.color = color
-        self.name = name
         # maybe add image path
         self.position = position # [row, column]
 
@@ -15,8 +14,9 @@ class Token():
 
 class NumberedToken(Token):
     def __init__(self, color: str, name: str, position, number: int):
-        super().__init__(color, name, position)
-        self.number = number
+        super().__init__(color, position)
+        self.name = name # "Token{number type}_{instance number}"
+        self.number = number # type of token
 
     # try move token method
     def move_token():
@@ -25,4 +25,5 @@ class NumberedToken(Token):
 
 class AluminumToken(Token):
     def __init__(self, color: str, name: str, position):
-        super().__init__(color, name, position)
+        super().__init__(color, position)
+        self.name = name
