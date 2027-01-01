@@ -13,6 +13,9 @@ Opposite player numbered token in your spawn square.
 
 import pygame
 
+from Board import Board
+from Tokens import NumberedToken, AluminumToken
+
 # Classes need:
 # Board
     # methods to translate board, rotate board, and (then) align boards. 
@@ -21,13 +24,41 @@ import pygame
         # move_token method, which includes conditional for combat
     # AluminumToken (child)
 
+# planning for up to 4 players in future
+player_numbers = [1, 2]
+colors_board = ["green", "blue"]
+board_1, board_2 = Board(colors_board[0]), Board(colors_board[1])
+boards = [board_1, board_2]
+
+colors_tokens = ["light green", "light blue"]
+bag_of_tokens_1, bag_of_tokens_2 = [], []
+def make_bag_of_tokens(player_number: int, number_each_type: int, ):
+    bag_of_tokens = []
+    for i in range(1, 4): # token numbers 1, 2, 3
+        for j in range(1, number_each_type + 1):
+            numbered_token = NumberedToken(colors_tokens[player_number - 1], f"Token", [2, 2], i)
+
+
+
 # Global variables:
 # players = list of dictionaries, one dict each player 
     # {"name": "Player 1", 
     # "color": ___, 
+    # "board_1": Board instance,
+    # "bag_of_tokens": list of Token instances,
     # "times_can_move_board": 2, 
     # "visited_squares_this_turn": list of [x, y]'s}
         # end of turn, reset "visited_squares_this_turn" outer list to [].
+
+players = [
+    {"name": "Player 1", 
+    "color": "green", 
+    "board_1": "hi",
+    "bag_of_tokens": [],
+    "times_can_move_board": 2, 
+    "visited_squares_this_turn": []
+    }
+]
 
 # Store positions as (col, row) grid coordinates. other tokens are ones on boards.
 # active_token = [2, 2]
