@@ -88,9 +88,13 @@ for num, color, board, bag in zip(player_numbers, colors_board, boards, bags):
 # --- Configuration ---
 # Global grid at least 12 x 12 squares
 # Local Two boards 3 x 6 with spawn space at (2, 2).
-GRID_ROWS, GRID_COLS = 8, 8
+'''GRID_ROWS, GRID_COLS = 8, 8
 TILE_SIZE = 64
-WIDTH, HEIGHT = GRID_COLS * TILE_SIZE, GRID_ROWS * TILE_SIZE
+WIDTH, HEIGHT = GRID_COLS * TILE_SIZE, GRID_ROWS * TILE_SIZE'''
+
+CELL_SIZE = 40
+GLOBAL_COLS, GLOBAL_ROWS = 20, 15
+WIDTH, HEIGHT = GLOBAL_COLS * CELL_SIZE, GLOBAL_ROWS * CELL_SIZE
 
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
