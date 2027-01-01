@@ -4,7 +4,7 @@ This python file (game) made for personal, not commercial use.
 
 Set up: for 2 players
 Global (grid) 12 x 12 squares plus #TODO ___ for turn menu buttons.
-Local Two boards 3 x 6 with spawn space at (2, 2).
+Local Two boards 6 rows x 3 columns with spawn space at (2, 2).
 (Bag) 6 each of (circle) tokens (Investiture) 1, 2, 3, and aluminum. Each player own color of tokens.
 
 End of game:
