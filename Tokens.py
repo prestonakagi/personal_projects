@@ -26,4 +26,4 @@ class NumberedToken(Token):
 class AluminumToken(Token):
     def __init__(self, color: str, name: str, position):
         super().__init__(color, position)
-        self.name = name
+        self.name = name # "Al_{instance number}"

@@ -31,14 +31,25 @@ board_1, board_2 = Board(colors_board[0]), Board(colors_board[1])
 boards = [board_1, board_2]
 
 colors_tokens = ["light green", "light blue"]
-bag_of_tokens_1, bag_of_tokens_2 = [], []
+
 def make_bag_of_tokens(player_number: int, number_each_type: int, ):
     bag_of_tokens = []
     for i in range(1, 4): # token numbers 1, 2, 3
         for j in range(1, number_each_type + 1):
-            numbered_token = NumberedToken(colors_tokens[player_number - 1], f"Token", [2, 2], i)
+            numbered_token = NumberedToken(colors_tokens[player_number - 1], f"Token{i}_{j}", [2, 2], i)
+            bag_of_tokens.append(numbered_token)
 
+    for k in range(1, number_each_type + 1):
+        aluminum_token = AluminumToken(colors_tokens[player_number - 1], f"Al_{k}", [0, 0])
+        bag_of_tokens.append(aluminum_token)
 
+    return bag_of_tokens
+
+bag_of_tokens_1 = make_bag_of_tokens(1, 6)
+bag_of_tokens_2 = make_bag_of_tokens(2, 6)
+# print(f"{len(bag_of_tokens_1)=}\n{len(bag_of_tokens_2)=}")
+# for token1, token2 in zip(bag_of_tokens_1, bag_of_tokens_2):
+#     print(f"{token1.name} {token1.color}   {token2.name} {token2.color}")
 
 # Global variables:
 # players = list of dictionaries, one dict each player 
