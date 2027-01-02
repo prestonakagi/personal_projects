@@ -26,8 +26,8 @@ from Tokens import NumberedToken, AluminumToken
 
 # planning for up to 4 players in future
 player_numbers = [1, 2]
-colors_board = ["green", "blue"]
-board_1, board_2 = Board(colors_board[0]), Board(colors_board[1])
+colors_board = [["green", "blue"], ["dark green", "dark blue"]]
+board_1, board_2 = Board(colors_board[0][0], colors_board[1][0]), Board(colors_board[0][1], colors_board[1][1])
 boards = [board_1, board_2]
 
 colors_tokens = ["light green", "light blue"]
@@ -63,10 +63,11 @@ bags = [bag_of_tokens_1, bag_of_tokens_2]
         # end of turn, reset "visited_squares_this_turn" outer list to [].
 
 players = []
-for num, color, board, bag in zip(player_numbers, colors_board, boards, bags):
+for num, color1, color2, board, bag in zip(player_numbers, colors_board[0], colors_board[1], boards, bags):
     player_dict = {
     "name": f"Player {num}", 
-    "color": color, 
+    "color1": color1,
+    "color2": color2, 
     "board": board,
     "bag_of_tokens": bag,
     "times_can_move_board": 2, 
@@ -101,7 +102,7 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 clock = pygame.time.Clock()
 
 # --- Configuration ---
-GRID_ROWS, GRID_COLS = 8, 8
+GRID_ROWS, GRID_COLS = 3, 6
 TILE_SIZE = 64
 WIDTH, HEIGHT = GRID_COLS * TILE_SIZE, GRID_ROWS * TILE_SIZE
 
@@ -131,12 +132,13 @@ while running:
     # Draw grid
     for row in range(GRID_ROWS):
         for col in range(GRID_COLS):
-            color = (220, 220, 220) if (row + col) % 2 == 0 else (160, 160, 160)
+            # color = (220, 220, 220) if (row + col) % 2 == 0 else (160, 160, 160)
+            color = board_1.color1 if (row + col) % 2 == 0 else board_1.color2
             rect = pygame.Rect(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE)
             pygame.draw.rect(screen, color, rect)
 
-    # pygame.display.flip()
-    # clock.tick(60)
+    pygame.display.flip()
+    clock.tick(60)
 
 
 pygame.quit()
