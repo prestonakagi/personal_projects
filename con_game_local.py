@@ -93,8 +93,8 @@ for num, color1, color2, board, bag in zip(player_numbers, colors_board[0], colo
 TILE_SIZE = 64
 WIDTH, HEIGHT = GRID_COLS * TILE_SIZE, GRID_ROWS * TILE_SIZE'''
 
-CELL_SIZE = 40
-GLOBAL_COLS, GLOBAL_ROWS = 20, 15
+CELL_SIZE = 64
+GLOBAL_ROWS, GLOBAL_COLS = 12, 15
 WIDTH, HEIGHT = GLOBAL_COLS * CELL_SIZE, GLOBAL_ROWS * CELL_SIZE
 
 pygame.init()
@@ -130,11 +130,20 @@ while running:
     screen.fill((30, 30, 30))
 
     # Draw grid
+    # Draw Board 1
     for row in range(GRID_ROWS):
         for col in range(GRID_COLS):
             # color = (220, 220, 220) if (row + col) % 2 == 0 else (160, 160, 160)
             color = board_1.color1 if (row + col) % 2 == 0 else board_1.color2
             rect = pygame.Rect(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE)
+            pygame.draw.rect(screen, color, rect)
+
+    # Draw Board 2
+    for row in range(GRID_ROWS):
+        for col in range(GRID_COLS):
+            # color = (220, 220, 220) if (row + col) % 2 == 0 else (160, 160, 160)
+            color = board_2.color1 if (row + col) % 2 == 0 else board_2.color2
+            rect = pygame.Rect(col * TILE_SIZE + (TILE_SIZE * 7), row * TILE_SIZE, TILE_SIZE, TILE_SIZE) # the addition shifts position of whole board
             pygame.draw.rect(screen, color, rect)
 
     pygame.display.flip()
