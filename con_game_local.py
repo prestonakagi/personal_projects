@@ -27,7 +27,16 @@ from Tokens import NumberedToken, AluminumToken
 # planning for up to 4 players in future
 player_numbers = [1, 2]
 colors_board = [["green", "blue"], ["dark green", "dark blue"]]
-board_1, board_2 = Board(colors_board[0][0], colors_board[1][0]), Board(colors_board[0][1], colors_board[1][1])
+TILE_SIZE = 64
+GLOBAL_ROWS, GLOBAL_COLS = 12, 15
+GLOBAL_WIDTH, GLOBAL_HEIGHT = GLOBAL_COLS * TILE_SIZE, GLOBAL_ROWS * TILE_SIZE
+GRID_ROWS, GRID_COLS = 3, 6 # Board grid
+# Board width and height
+WIDTH, HEIGHT = GRID_COLS * TILE_SIZE, GRID_ROWS * TILE_SIZE
+
+rows_global = [2 * TILE_SIZE + (TILE_SIZE * 7), 0]
+columns_global = [2 * TILE_SIZE + (TILE_SIZE * 7), 0]
+board_1, board_2 = Board(colors_board[0][0], colors_board[1][0], rows_global[0], columns_global[0]), Board(colors_board[0][1], colors_board[1][1], rows_global[0], columns_global[0])
 boards = [board_1, board_2]
 
 colors_tokens = ["light green", "light blue"]
@@ -85,9 +94,9 @@ for num, color1, color2, board, bag in zip(player_numbers, colors_board[0], colo
 # moves_remaining = moves_allowed_this_turn
 
 def draw_global_grid(surface):
-    for x in range(0, GLOBAL_WIDTH, CELL_SIZE):
+    for x in range(0, GLOBAL_WIDTH, TILE_SIZE):
         pygame.draw.line(surface, (0, 0, 0), (x, 0), (x, GLOBAL_HEIGHT))
-    for y in range(0, GLOBAL_HEIGHT, CELL_SIZE):
+    for y in range(0, GLOBAL_HEIGHT, TILE_SIZE):
         pygame.draw.line(surface, (0, 0, 0), (0, y), (GLOBAL_WIDTH, y))
 
 
@@ -98,18 +107,13 @@ def draw_global_grid(surface):
 TILE_SIZE = 64
 WIDTH, HEIGHT = GRID_COLS * TILE_SIZE, GRID_ROWS * TILE_SIZE'''
 
-CELL_SIZE = 64
-GLOBAL_ROWS, GLOBAL_COLS = 12, 15
-GLOBAL_WIDTH, GLOBAL_HEIGHT = GLOBAL_COLS * CELL_SIZE, GLOBAL_ROWS * CELL_SIZE
+
 
 pygame.init()
 screen = pygame.display.set_mode((GLOBAL_WIDTH, GLOBAL_HEIGHT))
 clock = pygame.time.Clock()
 
-# --- Configuration ---
-GRID_ROWS, GRID_COLS = 3, 6
-TILE_SIZE = 64
-WIDTH, HEIGHT = GRID_COLS * TILE_SIZE, GRID_ROWS * TILE_SIZE
+
 
 # --- Main Loop ---
 running = True
@@ -139,20 +143,24 @@ while running:
     # draw_global_grid(screen) # to see grid (for testing)
 
     # Draw Board 1
+    '''
     for row in range(GRID_ROWS):
         for col in range(GRID_COLS):
             # color = (220, 220, 220) if (row + col) % 2 == 0 else (160, 160, 160)
             color = board_1.color1 if (row + col) % 2 == 0 else board_1.color2
             rect = pygame.Rect(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE)
             pygame.draw.rect(screen, color, rect)
+    '''
+    board_1.draw_board(screen, GRID_ROWS, GRID_COLS, 0, 0, TILE_SIZE)
+    board_2.draw_board(screen, GRID_ROWS, GRID_COLS, 3, 7, TILE_SIZE)
 
     # Draw Board 2
-    for row in range(GRID_ROWS):
+    '''for row in range(GRID_ROWS):
         for col in range(GRID_COLS):
             # color = (220, 220, 220) if (row + col) % 2 == 0 else (160, 160, 160)
             color = board_2.color1 if (row + col) % 2 == 0 else board_2.color2
             rect = pygame.Rect(col * TILE_SIZE + (TILE_SIZE * 7), row * TILE_SIZE, TILE_SIZE, TILE_SIZE) # the addition shifts position of whole board
-            pygame.draw.rect(screen, color, rect)
+            pygame.draw.rect(screen, color, rect)'''
 
     pygame.display.flip()
     clock.tick(60)
