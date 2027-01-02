@@ -84,6 +84,11 @@ for num, color1, color2, board, bag in zip(player_numbers, colors_board[0], colo
 # moves_allowed_this_turn = 3
 # moves_remaining = moves_allowed_this_turn
 
+def draw_global_grid(surface):
+    for x in range(0, GLOBAL_WIDTH, CELL_SIZE):
+        pygame.draw.line(surface, (0, 0, 0), (x, 0), (x, GLOBAL_HEIGHT))
+    for y in range(0, GLOBAL_HEIGHT, CELL_SIZE):
+        pygame.draw.line(surface, (0, 0, 0), (0, y), (GLOBAL_WIDTH, y))
 
 
 # --- Configuration ---
@@ -95,10 +100,10 @@ WIDTH, HEIGHT = GRID_COLS * TILE_SIZE, GRID_ROWS * TILE_SIZE'''
 
 CELL_SIZE = 64
 GLOBAL_ROWS, GLOBAL_COLS = 12, 15
-WIDTH, HEIGHT = GLOBAL_COLS * CELL_SIZE, GLOBAL_ROWS * CELL_SIZE
+GLOBAL_WIDTH, GLOBAL_HEIGHT = GLOBAL_COLS * CELL_SIZE, GLOBAL_ROWS * CELL_SIZE
 
 pygame.init()
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
+screen = pygame.display.set_mode((GLOBAL_WIDTH, GLOBAL_HEIGHT))
 clock = pygame.time.Clock()
 
 # --- Configuration ---
@@ -127,9 +132,12 @@ while running:
     # Game end when one of current player's numbered tokens is in other player's board's spawning square (capital).
     
     # --- Drawing ---
-    screen.fill((30, 30, 30))
+    # screen.fill((30, 30, 30)) # rgb for black
+    screen.fill((255, 255, 255)) # rgb for white
 
-    # Draw grid
+    # Draw global grid
+    # draw_global_grid(screen) # to see grid (for testing)
+
     # Draw Board 1
     for row in range(GRID_ROWS):
         for col in range(GRID_COLS):
