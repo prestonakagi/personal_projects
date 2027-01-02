@@ -48,8 +48,31 @@ class Board():
 
 
     # translate or slide board
-    def slide(self):
-        pass
+    def slide(self, d_col: int, d_row: int, global_cols: int, global_rows: int, other_board):
+        """Translates the board on the global grid if 
+        it stays in bounds and doesn't overlap other board.
+        
+        global_cols and global_rows are respective constants for global grid of screen.
+        """
+        new_col = self.column_global + d_col
+        new_row = self.row_global + d_row
+
+        # 1. Global boundary check
+        if not (0 <= new_col and new_col + self.cols <= global_cols):
+            return
+        if not (0 <= new_row and new_row + self.rows <= global_rows):
+            return
+
+        # 2. Overlap check against the other board
+        candidate_cells = {
+            (new_col + c, new_row + r)
+            for r in range(self.rows)
+            for c in range(self.cols)
+        }
+        if candidate_cells.isdisjoint(other_board.get_global_cells()):
+            self.column_global = new_col
+            self.row_global = new_row
+
 
     def rotate(self):
         pass
